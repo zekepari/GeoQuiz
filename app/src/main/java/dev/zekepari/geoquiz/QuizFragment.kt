@@ -27,6 +27,7 @@ class QuizFragment : Fragment() {
             val answerShown = data?.getBooleanExtra(EXTRA_ANSWER_SHOWN, false) ?: false
             if (answerShown) {
                 quizViewModel.markCheated()
+                updateQuestion() // Re-render after marking cheated
             }
         }
     }
@@ -59,12 +60,14 @@ class QuizFragment : Fragment() {
             quizViewModel.moveToNext()
             updateQuestion()
             updateButtonStates()
+            clearFeedback()
         }
 
         binding.prevButton.setOnClickListener {
             quizViewModel.moveToPrev()
             updateQuestion()
             updateButtonStates()
+            clearFeedback()
         }
 
         binding.cheatButton.setOnClickListener {
@@ -84,7 +87,7 @@ class QuizFragment : Fragment() {
 
     private fun updateQuestion() {
         val questionTextResId = quizViewModel.currentQuestionText
-        binding.questionTextView.setText(questionTextResId)
+        binding.questionText.setText(questionTextResId)
     }
 
     private fun enableAnswerButtons() {
@@ -114,7 +117,12 @@ class QuizFragment : Fragment() {
             else -> R.string.incorrect_toast
         }
 
-        Toast.makeText(requireContext(), messageResId, Toast.LENGTH_SHORT).show()
+        binding.feedbackText.setText(messageResId)
+        binding.feedbackText.visibility = View.VISIBLE
+    }
+
+    private fun clearFeedback() {
+        binding.feedbackText.visibility = View.GONE
     }
 
     companion object {

@@ -13,7 +13,8 @@
         android:layout_height="wrap_content"
         android:padding="24dp"
         android:text="@string/cheat_warning"
-        android:textSize="18sp" />
+        android:textSize="18sp"
+        android:textAlignment="center" />
 
     <TextView
         android:id="@+id/answer_text_view"
@@ -22,6 +23,9 @@
         android:padding="24dp"
         android:textSize="20sp"
         android:textStyle="bold"
+        android:textColor="@android:color/holo_red_dark"
+        android:textAlignment="center"
+        android:visibility="invisible"
         tools:text="True" />
 
     <Button
@@ -29,5 +33,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/show_answer_button" />
+
+    <Button
+        android:id="@+id/return_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/return_to_quiz"
+        android:visibility="gone" />
 
 </LinearLayout>

@@ -8,7 +8,7 @@
     android:padding="24dp">
 
     <TextView
-        android:id="@+id/question_text_view"
+        android:id="@+id/question_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
@@ -37,29 +37,36 @@
 
     </LinearLayout>
 
+    <TextView
+        android:id="@+id/feedback_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
         android:orientation="horizontal">
 
-        <Button
+        <ImageButton
             android:id="@+id/prev_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="4dp"
-            android:drawableStart="@drawable/ic_arrow_prev"
-            android:drawablePadding="4dp"
-            android:text="@string/prev_button" />
+            android:src="@drawable/ic_arrow_prev"
+            android:contentDescription="@string/prev_button" />
 
-        <Button
+        <ImageButton
             android:id="@+id/next_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="4dp"
-            android:drawableEnd="@drawable/ic_arrow_next"
-            android:drawablePadding="4dp"
-            android:text="@string/next_button" />
+            android:src="@drawable/ic_arrow_next"
+            android:contentDescription="@string/next_button" />
 
     </LinearLayout>
 

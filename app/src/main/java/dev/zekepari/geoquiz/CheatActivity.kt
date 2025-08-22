@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import dev.zekepari.geoquiz.databinding.ActivityCheatBinding
 
@@ -26,13 +28,36 @@ class CheatActivity : AppCompatActivity() {
         
         if (answerShown) {
             showAnswer()
+            updateButtonStates()
         }
 
         binding.showAnswerButton.setOnClickListener {
             answerShown = true
             showAnswer()
             setAnswerShownResult(true)
+            updateButtonStates()
         }
+
+        binding.returnButton.setOnClickListener {
+            // Explicit return to quiz
+            val data = Intent().apply {
+                putExtra(EXTRA_ANSWER_SHOWN, answerShown)
+            }
+            setResult(Activity.RESULT_OK, data)
+            finish()
+        }
+
+        // Handle back press with modern API
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                // Only return EXTRA_ANSWER_SHOWN=true if answer was actually shown
+                val data = Intent().apply {
+                    putExtra(EXTRA_ANSWER_SHOWN, answerShown)
+                }
+                setResult(Activity.RESULT_OK, data)
+                finish()
+            }
+        })
     }
     
     override fun onSaveInstanceState(outState: Bundle) {
@@ -46,6 +71,7 @@ class CheatActivity : AppCompatActivity() {
             else -> R.string.answer_false
         }
         binding.answerTextView.setText(answerTextResId)
+        binding.answerTextView.visibility = View.VISIBLE
     }
 
     private fun setAnswerShownResult(isAnswerShown: Boolean) {
@@ -54,14 +80,16 @@ class CheatActivity : AppCompatActivity() {
         }
         setResult(Activity.RESULT_OK, data)
     }
-    
-    override fun onBackPressed() {
-        // Only return EXTRA_ANSWER_SHOWN=true if answer was actually shown
-        val data = Intent().apply {
-            putExtra(EXTRA_ANSWER_SHOWN, answerShown)
+
+    private fun updateButtonStates() {
+        if (answerShown) {
+            // Hide the "Show Answer" button and show the "Return" button
+            binding.showAnswerButton.visibility = View.GONE
+            binding.returnButton.visibility = View.VISIBLE
+        } else {
+            binding.showAnswerButton.visibility = View.VISIBLE
+            binding.returnButton.visibility = View.GONE
         }
-        setResult(Activity.RESULT_OK, data)
-        super.onBackPressed()
     }
 
     companion object {
